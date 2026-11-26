@@ -33,7 +33,18 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Build and smoke test
+      - name: Build cPanel export
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://leruofoundation.org
+
+      - name: Serve the export with Apache and smoke test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apache2
+          sudo a2enmod rewrite headers
+          printf '<Directory /var/www/html>\n  AllowOverride All\n</Directory>\n' | sudo tee /etc/apache2/conf-available/leruo.conf
+          sudo a2enconf leruo
+          sudo cp -a out/. /var/www/html/
+          sudo systemctl restart apache2
+          npm run test:e2e

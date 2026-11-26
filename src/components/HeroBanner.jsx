@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 export default function HeroBanner() {
-  const videoUrl = 'https://res.cloudinary.com/dpkqxcdlv/video/upload/q_auto:eco,w_1280,c_limit/v1752740523/hero_fi1w4g.mp4';
+  const videoUrl = '/videos/hero.mp4';
 
   return (
     <section className="relative w-full h-screen overflow-hidden">

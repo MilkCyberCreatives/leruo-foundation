@@ -9,7 +9,7 @@ Official website codebase for Leruo Foundation.
 - Tailwind CSS 4
 - Framer Motion
 - React Icons
-- Vercel deployment
+- Apache on cPanel (static Next.js export)
 
 ## Local development
 
@@ -56,4 +56,11 @@ Do not commit secrets to the repository.
 
 ## Production deployment
 
-Production is deployed from the `main` branch through the connected Vercel project.
+GitHub holds the source and public assets. Run `npm ci`, `npm run lint` and
+`npm run build` with Node.js 22 to produce `out/`. Deploy the contents of
+`out/`, including `.htaccess`, to the cPanel domain's document root.
+Keep the source, configuration secrets and deployment archives outside the web root.
+
+Run `npm run test:e2e -- https://leruofoundation.org` after deploying.
+The contact form submits to Web3Forms. Maps, YouTube and Google Drive links
+continue to use their external services.
