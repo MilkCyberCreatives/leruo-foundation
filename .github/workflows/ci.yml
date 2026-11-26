@@ -48,3 +48,13 @@ jobs:
           sudo cp -a out/. /var/www/html/
           sudo systemctl restart apache2
           npm run test:e2e
+      - name: Package cPanel release
+        if: github.event_name == 'push'
+        working-directory: out
+        run: zip -qr "$RUNNER_TEMP/leruo-cpanel.zip" .
+      - name: Upload cPanel release
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: leruo-cpanel
+          path: ${{ runner.temp }}/leruo-cpanel.zip

@@ -60,6 +60,9 @@ GitHub holds the source and public assets. Run `npm ci`, `npm run lint` and
 `npm run build` with Node.js 22 to produce `out/`. Deploy the contents of
 `out/`, including `.htaccess`, to the cPanel domain's document root.
 Keep the source, configuration secrets and deployment archives outside the web root.
+Successful GitHub Actions runs for `main` also publish a `leruo-cpanel` artifact
+containing an upload-ready ZIP. Upload the inner `leruo-cpanel.zip` to the cPanel
+home directory and extract its contents into `public_html`.
 
 Run `npm run test:e2e -- https://leruofoundation.org` after deploying.
 The contact form submits to Web3Forms. Maps, YouTube and Google Drive links
