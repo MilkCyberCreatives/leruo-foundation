@@ -187,7 +187,8 @@ for (const body of pageBodies.values()) {
   for (const match of body.matchAll(/href=["'](\/[^"'?#]*)/g)) {
     const href = match[1];
     if (
-      href.startsWith('/_next/') ||
+      href.startsWith('//') ||
+    href.startsWith('/_next/') ||
       href.startsWith('/images/') ||
       href.startsWith('/pdfs/') ||
       href === '/site.webmanifest'
